@@ -12,10 +12,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Default GITHUB_TOKEN cannot read private sibling repos (see DEPLOYMENT.md).
       - uses: actions/checkout@v4
         with:
           repository: mowgli42/o-my
           path: o-my
+          token: ${{ secrets.PRIVATE_REPO_TOKEN || secrets.GITHUB_TOKEN_PRIVATE }}
 
       - uses: actions/checkout@v4
         with:
