@@ -1,7 +1,0 @@
-{
-  "manifest_version": "1",
-  "contract_id": "omy-c2-core-1",
-  "contract_semver": "0.2.0",
-  "owner_repo": "o-my-ci-fixture",
-  "notes": "CI fallback; matches compat/tested-against.json o_my_contract_id"
-}
