@@ -36,8 +36,11 @@ PYTHONPATH="$(checkout_api_pythonpath):${BM_ROOT}/services/battlespace-display/a
   "${PYTHON}" -m unittest discover -s tests -p 'test_*.py' -q
 
 echo "-- battlespace-display web vitest --"
-cd "${BM_ROOT}/services/battlespace-display/web"
-npm install --silent
+WEB="${BM_ROOT}/services/battlespace-display/web"
+cd "${WEB}"
+if [[ ! -d node_modules ]]; then
+  npm ci --silent
+fi
 npm run test --silent
 
 echo "-- Gherkin alignment --"

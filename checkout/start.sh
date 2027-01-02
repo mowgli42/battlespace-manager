@@ -18,7 +18,7 @@ checkout_ensure_python
 WEB="${BM_ROOT}/services/battlespace-display/web"
 BUILD_STAMP="${CHECKOUT_ARTIFACTS}/web-built.stamp"
 if [[ ! -f "${BUILD_STAMP}" ]]; then
-  (cd "${WEB}" && npm install --silent && npm run build --silent)
+  (cd "${WEB}" && npm ci --silent && npm run build --silent)
   touch "${BUILD_STAMP}"
 fi
 

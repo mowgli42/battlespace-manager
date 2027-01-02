@@ -17,10 +17,10 @@ export COMMLINK_DIRECTORY_XML="${COMMLINK_DIRECTORY_XML:-${BM_ROOT}/fixtures/com
 checkout_ensure_python() {
   if [[ ! -x "${PYTHON}" ]]; then
     rm -rf "${BM_ROOT}/.venv"
-    if ! python3 -m venv "${BM_ROOT}/.venv" 2>/dev/null; then
+    if ! python3 -m venv "${BM_ROOT}/.venv"; then
       rm -rf "${BM_ROOT}/.venv"
-      python3 -m venv --without-pip "${BM_ROOT}/.venv"
-      curl -fsSL https://bootstrap.pypa.io/get-pip.py | "${BM_ROOT}/.venv/bin/python3"
+      echo "checkout: python3 -m venv failed — install python venv/ensurepip (e.g. python3-venv on Debian/Ubuntu)" >&2
+      exit 1
     fi
     "${PYTHON}" -m pip install -q --upgrade pip
     # uci_common from sibling repos via PYTHONPATH (scripts/env.sh); do not pip both distributions.
