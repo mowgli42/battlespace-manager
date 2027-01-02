@@ -32,8 +32,8 @@ jobs:
 
       - name: Install Python deps
         run: |
-          pip install -e o-my/packages/uci_common -e o-my-sim/packages/uci_common \
-            fastapi uvicorn redis httpx pydantic prometheus_client
+          # uci_common via PYTHONPATH (shared name uci-common; see DEPLOYMENT.md).
+          pip install fastapi uvicorn redis httpx pydantic prometheus_client
 
       - name: Layout sibling repos for env.sh
         run: |
